@@ -69,6 +69,15 @@ class CustomButtonThemeData {
   final RoundedWithShapeAt? dialogTitleShapeAt;
   final Widget Function(BuildContext context, Widget child)? dialogBodyWrapper;
 
+  /// Optional override that completely replaces an [AlertTemplate]'s default
+  /// chrome (title bar, body panel, button row) for every AlertTemplate in
+  /// scope that doesn't set its own [AlertTemplate.themedChild]. Receives the
+  /// [AlertTemplate] instance itself so the builder can read its
+  /// title/message/headerContent/bodyContent/footerContent and button
+  /// labels+callbacks and construct a fully custom look.
+  final Widget Function(BuildContext context, AlertTemplate template)?
+      dialogBuilder;
+
   /// Optional builder to wrap input fields (e.g. TextFormField) in a custom container.
   final InputWrapperBuilder? inputWrapperBuilder;
 
@@ -119,6 +128,7 @@ class CustomButtonThemeData {
     this.dialogTitleBackgroundColor,
     this.dialogTitleShapeAt,
     this.dialogBodyWrapper,
+    this.dialogBuilder,
     this.inputWrapperBuilder,
     this.inputWrapperBackgroundColor,
     this.inputDecorationBuilder,
@@ -187,11 +197,14 @@ class CustomButtonTheme extends InheritedWidget {
           oldWidget.data.dialogTitleBackgroundColor ||
       data.dialogTitleShapeAt != oldWidget.data.dialogTitleShapeAt ||
       data.dialogBodyWrapper != oldWidget.data.dialogBodyWrapper ||
+      data.dialogBuilder != oldWidget.data.dialogBuilder ||
       data.inputWrapperBuilder != oldWidget.data.inputWrapperBuilder ||
-      data.inputWrapperBackgroundColor != oldWidget.data.inputWrapperBackgroundColor ||
+      data.inputWrapperBackgroundColor !=
+          oldWidget.data.inputWrapperBackgroundColor ||
       data.inputDecorationBuilder != oldWidget.data.inputDecorationBuilder ||
       data.valueWrapperBuilder != oldWidget.data.valueWrapperBuilder ||
-      data.valueWrapperBackgroundColor != oldWidget.data.valueWrapperBackgroundColor ||
+      data.valueWrapperBackgroundColor !=
+          oldWidget.data.valueWrapperBackgroundColor ||
       data.inputTextStyleBuilder != oldWidget.data.inputTextStyleBuilder ||
       data.sliderThemeBuilder != oldWidget.data.sliderThemeBuilder ||
       data.switchThemeBuilder != oldWidget.data.switchThemeBuilder ||

@@ -29,6 +29,20 @@ class AlertTemplate extends StatelessWidget {
   final double? titleRadius;
   final bool showBlur;
 
+  /// Bypasses this template's built-in chrome (title bar, body panel, button
+  /// row) and renders [themedChild] as the dialog's entire content instead —
+  /// for callers hosting a fully pre-styled widget tree (e.g. a separate
+  /// design system) that only want this template's scrim/blur scaffolding.
+  /// When set, [title] is accepted but unused, and the push/pop entrance
+  /// transition below is skipped (a themed child manages its own look).
+  final Widget? themedChild;
+
+  /// Paints a full-bleed scrim behind the dialog content. Leave null (the
+  /// default) when shown via [showDialog]/a routed `ModalBarrier`, which
+  /// already supplies a barrier color — set this only when hosting the
+  /// widget inline (e.g. inside a `Stack`) with no barrier of its own.
+  final Color? scrimColor;
+
   const AlertTemplate({
     super.key,
     required this.title,
@@ -48,6 +62,8 @@ class AlertTemplate extends StatelessWidget {
     this.titleShapeAt = RoundedWithShapeAt.topLeft,
     this.titleRadius,
     this.showBlur = true,
+    this.themedChild,
+    this.scrimColor,
   });
 
   Widget _buildPossitiveButton(BuildContext context) {
@@ -74,6 +90,55 @@ class AlertTemplate extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final Widget dialogWidget = themedChild ??
+        CustomButtonTheme.of(context)?.dialogBuilder?.call(context, this) ??
+        _buildDefaultDialog(context);
+
+    Widget result = dialogWidget;
+    if (themedChild == null) {
+      final route = ModalRoute.of(context);
+      if (route != null && route.animation != null) {
+        result = FadeTransition(
+          opacity: CurvedAnimation(
+            parent: route.animation!,
+            curve: Curves.easeInOut,
+            reverseCurve: Curves.easeInOut,
+          ),
+          child: ScaleTransition(
+            scale: Tween<double>(begin: 0.75, end: 1.0).animate(
+              CurvedAnimation(
+                parent: route.animation!,
+                curve: Curves.easeOutBack,
+                reverseCurve: Curves.easeInBack,
+              ),
+            ),
+            child: dialogWidget,
+          ),
+        );
+      }
+    }
+
+    if (showBlur) {
+      result = BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 8.0, sigmaY: 8.0),
+        child: result,
+      );
+    }
+
+    if (scrimColor != null) {
+      result = Stack(
+        fit: StackFit.expand,
+        children: [
+          Positioned.fill(child: Container(color: scrimColor)),
+          result,
+        ],
+      );
+    }
+
+    return result;
+  }
+
+  Widget _buildDefaultDialog(BuildContext context) {
     final theme = CustomButtonTheme.of(context);
 
     final resolvedBackgroundColor = backgroundColor ??
@@ -97,7 +162,7 @@ class AlertTemplate extends StatelessWidget {
         ? Colors.white.getSmartColor(context)
         : resolvedBodyBgColor.getSmartColor(context);
 
-    final dialogWidget = Dialog(
+    return Dialog(
       backgroundColor: resolvedBackgroundColor,
       child: DeviceWrapper(
         child: Column(
@@ -193,37 +258,6 @@ class AlertTemplate extends StatelessWidget {
         ),
       ),
     );
-
-    final route = ModalRoute.of(context);
-    Widget animatedDialog = dialogWidget;
-    if (route != null && route.animation != null) {
-      animatedDialog = FadeTransition(
-        opacity: CurvedAnimation(
-          parent: route.animation!,
-          curve: Curves.easeInOut,
-          reverseCurve: Curves.easeInOut,
-        ),
-        child: ScaleTransition(
-          scale: Tween<double>(begin: 0.75, end: 1.0).animate(
-            CurvedAnimation(
-              parent: route.animation!,
-              curve: Curves.easeOutBack,
-              reverseCurve: Curves.easeInBack,
-            ),
-          ),
-          child: dialogWidget,
-        ),
-      );
-    }
-
-    if (showBlur) {
-      return BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 8.0, sigmaY: 8.0),
-        child: animatedDialog,
-      );
-    }
-
-    return animatedDialog;
   }
 
   Widget? _buildHeaderContent(BuildContext context) {
