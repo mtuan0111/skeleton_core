@@ -30,6 +30,13 @@ class BaseSettingModel {
   final int numberOfTopBoard;
   final bool onlyShowMyRecorded;
 
+  /// Name of a [ThemeType] enum value the host app wants forced as its
+  /// active seasonal theme (e.g. `'nextChristmas'`), or `''` for no
+  /// override — the host app's own default. Generic so any game can use
+  /// it for its own alternate-theme picker; never empty-vs-null to keep
+  /// [copyWith]'s `??` idiom safe for this field like every other one here.
+  final String themeOverride;
+
   BaseSettingModel({
     this.themeMode = ThemeMode.system,
     this.locale = 'en',
@@ -38,6 +45,7 @@ class BaseSettingModel {
     this.fontSize = 8,
     this.numberOfTopBoard = 20,
     this.onlyShowMyRecorded = false,
+    this.themeOverride = '',
   });
 
   BaseSettingModel copyWith({
@@ -48,6 +56,7 @@ class BaseSettingModel {
     int? fontSize,
     int? numberOfTopBoard,
     bool? onlyShowMyRecorded,
+    String? themeOverride,
   }) {
     return BaseSettingModel(
       themeMode: themeMode ?? this.themeMode,
@@ -57,6 +66,7 @@ class BaseSettingModel {
       fontSize: fontSize ?? this.fontSize,
       numberOfTopBoard: numberOfTopBoard ?? this.numberOfTopBoard,
       onlyShowMyRecorded: onlyShowMyRecorded ?? this.onlyShowMyRecorded,
+      themeOverride: themeOverride ?? this.themeOverride,
     );
   }
 }

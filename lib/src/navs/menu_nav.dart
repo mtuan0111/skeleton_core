@@ -71,58 +71,69 @@ class _MenuNavState extends State<MenuNav> {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<MenuBloc, MenuState>(
-      builder: ((context, navState) => PopScope(
-            canPop: false,
-            // ignore: deprecated_member_use
-            onPopInvoked: (involked) {
-              if (navState is Menu) {
-                SnackBar snackBar = SnackBar(
-                  content: Text(coreLang(context).doYouWantToExit),
-                  action: SnackBarAction(
-                    label: coreLang(context).yes,
-                    onPressed: () {
-                      context
-                          .read<MenuBloc>()
-                          .add(SelectOption(option: MenuOption.exit));
-                    },
-                  ),
-                );
-                ScaffoldMessenger.of(context).showSnackBar(snackBar);
-              }
+      builder: ((context, navState) {
+        return PopScope(
+          canPop: false,
+          // ignore: deprecated_member_use
+          onPopInvoked: (involked) {
+            if (navState is Menu) {
+              SnackBar snackBar = SnackBar(
+                content: Text(coreLang(context).doYouWantToExit),
+                action: SnackBarAction(
+                  label: coreLang(context).yes,
+                  onPressed: () {
+                    context
+                        .read<MenuBloc>()
+                        .add(SelectOption(option: MenuOption.exit));
+                  },
+                ),
+              );
+              ScaffoldMessenger.of(context).showSnackBar(snackBar);
+            }
 
-              if (navState is! Play && navState is! InstantStart) {
-                context.read<MenuBloc>().add(ShowMenu());
-              }
-            },
-            child: BlocBuilder<UserBloc, UserState>(
-              builder: (context, userState) {
-                return Navigator(
-                  onDidRemovePage: (page) =>
-                      context.read<MenuBloc>().add(ShowMenu()),
-                  pages: [
-                    _page(widget.menuScreenBuilder(context)),
-                    if ((navState is Play || navState is InstantStart) &&
-                        widget.playScreenBuilder != null)
-                      _page(widget.playScreenBuilder!(context, navState)),
-                    if (navState is TopScore &&
-                        widget.topScoreScreenBuilder != null)
-                      _page(widget.topScoreScreenBuilder!(context)),
-                    if (navState is Setting &&
-                        widget.settingScreenBuilder != null)
-                      _page(widget.settingScreenBuilder!(
+            if (navState is! Play && navState is! InstantStart) {
+              context.read<MenuBloc>().add(ShowMenu());
+            }
+          },
+          child: BlocBuilder<UserBloc, UserState>(
+            builder: (context, userState) {
+              return Navigator(
+                onDidRemovePage: (page) =>
+                    context.read<MenuBloc>().add(ShowMenu()),
+                pages: [
+                  _page(widget.menuScreenBuilder(context),
+                      key: const ValueKey('menuNav_menu')),
+                  if ((navState is Play || navState is InstantStart) &&
+                      widget.playScreenBuilder != null)
+                    _page(widget.playScreenBuilder!(context, navState),
+                        key: const ValueKey('menuNav_play')),
+                  if (navState is TopScore &&
+                      widget.topScoreScreenBuilder != null)
+                    _page(widget.topScoreScreenBuilder!(context),
+                        key: const ValueKey('menuNav_topScore')),
+                  if (navState is Setting &&
+                      widget.settingScreenBuilder != null)
+                    _page(
+                      widget.settingScreenBuilder!(
                         context,
                         _getMenuTitle(context, MenuOption.setting),
-                      )),
-                    if (navState is About && widget.aboutScreenBuilder != null)
-                      _page(widget.aboutScreenBuilder!(
+                      ),
+                      key: const ValueKey('menuNav_setting'),
+                    ),
+                  if (navState is About && widget.aboutScreenBuilder != null)
+                    _page(
+                      widget.aboutScreenBuilder!(
                         context,
                         _getMenuTitle(context, MenuOption.about),
-                      )),
-                  ],
-                );
-              },
-            ),
-          )),
+                      ),
+                      key: const ValueKey('menuNav_about'),
+                    ),
+                ],
+              );
+            },
+          ),
+        );
+      }),
     );
   }
 }

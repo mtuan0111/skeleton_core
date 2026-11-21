@@ -24,6 +24,7 @@ class SettingState {
     int? fontSize,
     int? numberOfTopBoard,
     bool? onlyShowMyRecorded,
+    String? themeOverride,
     bool? isLoading,
     BaseSettingModel? model,
     bool? isMuted,
@@ -39,6 +40,7 @@ class SettingState {
         numberOfTopBoard: numberOfTopBoard ?? currentModel.numberOfTopBoard,
         onlyShowMyRecorded:
             onlyShowMyRecorded ?? currentModel.onlyShowMyRecorded,
+        themeOverride: themeOverride ?? currentModel.themeOverride,
       ),
       isLoading: isLoading ?? this.isLoading,
       isMuted: isMuted ?? this.isMuted,
@@ -52,4 +54,5 @@ class SettingState {
   int get numberOfTopBoard => model.numberOfTopBoard;
   bool get onlyShowMyRecorded => model.onlyShowMyRecorded;
   ThemeMode get themeMode => model.themeMode;
+  String get themeOverride => model.themeOverride;
 }

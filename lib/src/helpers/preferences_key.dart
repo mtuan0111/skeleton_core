@@ -16,5 +16,6 @@ class PreferencesKey {
   static const IS_MUTED = "is_muted";
   static const LOCALE = "locale";
   static const THEME_MODE = "theme_mode";
+  static const THEME_OVERRIDE = "theme_override";
   static const CLEARED_LEVELS = "cleared_levels";
 }

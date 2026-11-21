@@ -98,6 +98,11 @@ class _ParticleOverlayState extends State<ParticleOverlay>
     _snowSystem.addParticles(ParticleFactory.createSnow(
         screenSize: screenSize, count: kSnowInitialCount));
 
+    // Respect the OS-level reduce-motion setting: render one static snow
+    // frame but skip the continuous repeating ticker that drifts/replenishes
+    // it.
+    if (MediaQuery.disableAnimationsOf(context)) return;
+
     if (!_animationController.isAnimating) {
       _animationController.repeat();
     }

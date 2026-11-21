@@ -49,3 +49,23 @@ class ChangedOnlyShowMyRecorded extends SettingEvent {
 
   ChangedOnlyShowMyRecorded({required this.onlyShowMyRecorded});
 }
+
+/// Forces a specific [ThemeType] (by its enum name, e.g. `'nextChristmas'`)
+/// as the active seasonal theme, independent of date-based auto-switching.
+/// Pass `''` to clear the override and return to the host app's default.
+class ChangedThemeOverride extends SettingEvent {
+  final String themeOverride;
+
+  ChangedThemeOverride({required this.themeOverride});
+}
+
+/// Atomically resets every persisted field back to [BaseSettingModel]'s
+/// defaults in a single emit.
+///
+/// Prefer this over dispatching several individual `Changed*` events
+/// together for a "restore defaults" action: each `Changed*` event is its
+/// own `on<E>()` subscription, so sibling event types have no ordering
+/// guarantee relative to each other — a later-committing sibling can read
+/// `state` before an earlier one's emit and overwrite it. A single event
+/// with one `copyWith` call sidesteps that race entirely.
+class RestoreSettingsDefaults extends SettingEvent {}

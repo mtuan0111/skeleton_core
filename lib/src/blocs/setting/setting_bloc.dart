@@ -4,6 +4,7 @@ import 'package:skeleton_core/src/blocs/audio/audio_bloc.dart';
 import 'package:skeleton_core/src/blocs/audio/audio_event.dart';
 import 'package:skeleton_core/src/blocs/setting/setting_event.dart';
 import 'package:skeleton_core/src/blocs/setting/setting_state.dart';
+import 'package:skeleton_core/src/models/base_setting_model.dart';
 import 'package:skeleton_core/src/blocs/vibration/vibration_bloc.dart';
 import 'package:skeleton_core/src/blocs/vibration/vibration_event.dart';
 import 'package:skeleton_core/src/helpers/preferences_key.dart';
@@ -32,6 +33,8 @@ class SettingBloc extends Bloc<SettingEvent, SettingState> {
     on<ChangedFontSize>(_onChangedFontSize);
     on<ChangedNumberOfTopBoard>(_onChangedNumberOfTopBoard);
     on<ChangedOnlyShowMyRecorded>(_onChangedOnlyShowMyRecorded);
+    on<ChangedThemeOverride>(_onChangedThemeOverride);
+    on<RestoreSettingsDefaults>(_onRestoreSettingsDefaults);
 
     _audioServices = AudioServices();
 
@@ -55,6 +58,7 @@ class SettingBloc extends Bloc<SettingEvent, SettingState> {
         numberOfTopBoard: _prefs!.getInt(PreferencesKey.NUMBER_OF_TOP_BOARD),
         onlyShowMyRecorded:
             _prefs!.getBool(PreferencesKey.ONLY_SHOW_MY_RECORDED) ?? false,
+        themeOverride: _prefs!.getString(PreferencesKey.THEME_OVERRIDE) ?? '',
         isLoading: false,
       ),
     );
@@ -167,5 +171,47 @@ class SettingBloc extends Bloc<SettingEvent, SettingState> {
     );
 
     emitter(state.copyWith(onlyShowMyRecorded: event.onlyShowMyRecorded));
+  }
+
+  Future<void> _onChangedThemeOverride(
+    ChangedThemeOverride event,
+    Emitter<SettingState> emitter,
+  ) async {
+    _prefs ??= await SharedPreferences.getInstance();
+    _prefs!.setString(PreferencesKey.THEME_OVERRIDE, event.themeOverride);
+
+    emitter(state.copyWith(themeOverride: event.themeOverride));
+  }
+
+  Future<void> _onRestoreSettingsDefaults(
+    RestoreSettingsDefaults event,
+    Emitter<SettingState> emitter,
+  ) async {
+    _prefs ??= await SharedPreferences.getInstance();
+    final defaults = BaseSettingModel();
+
+    await _prefs!.setInt(PreferencesKey.VOL, defaults.vol);
+    await _prefs!.setBool(PreferencesKey.IS_VIBRATE, defaults.isVibrate);
+    await _prefs!.setInt(PreferencesKey.FONT_SIZE, defaults.fontSize);
+    await _prefs!.setInt(
+        PreferencesKey.NUMBER_OF_TOP_BOARD, defaults.numberOfTopBoard);
+    await _prefs!.setBool(
+        PreferencesKey.ONLY_SHOW_MY_RECORDED, defaults.onlyShowMyRecorded);
+    await _prefs!
+        .setString(PreferencesKey.THEME_OVERRIDE, defaults.themeOverride);
+
+    if (vibrationBloc?.isClosed == false) {
+      vibrationBloc!.add(SetVibrationEnabled(enabled: defaults.isVibrate));
+    }
+    _audioServices.setVolume = defaults.vol / 10;
+
+    emitter(state.copyWith(
+      vol: defaults.vol,
+      isVibrate: defaults.isVibrate,
+      fontSize: defaults.fontSize,
+      numberOfTopBoard: defaults.numberOfTopBoard,
+      onlyShowMyRecorded: defaults.onlyShowMyRecorded,
+      themeOverride: defaults.themeOverride,
+    ));
   }
 }

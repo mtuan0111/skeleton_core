@@ -32,6 +32,9 @@ export 'package:font_awesome_flutter/font_awesome_flutter.dart';
 ///   await app.launch();
 /// }
 /// ```
+///
+/// Theming: pass [themeBuilder], or omit it and [SkeletonApp] falls back to
+/// a bare, unstyled `ThemeData()` rather than forcing any particular look.
 class SkeletonApp {
   /// The app title shown in the task switcher.
   final String title;
@@ -44,8 +47,10 @@ class SkeletonApp {
   /// Supported locales for the app.
   final List<Locale> supportedLocales;
 
-  /// Builds the app's theme based on the current [SettingState].
-  final ThemeData Function(BuildContext context, SettingState state)
+  /// Optional: builds the app's theme based on the current [SettingState].
+  /// When not supplied, [SkeletonApp] falls back to a bare, unstyled
+  /// `ThemeData()` rather than forcing any particular look.
+  final ThemeData Function(BuildContext context, SettingState state)?
       themeBuilder;
 
   /// Builds the main navigation widget (e.g. `MenuNav`).
@@ -60,6 +65,16 @@ class SkeletonApp {
   /// layouts on a tablet otherwise read as tiny. Applied to every route and
   /// dialog. 1.0 (default) leaves all text as-is.
   final double largeScreenTextScale;
+
+  /// Optional: computes an additional text-scale multiplier from the
+  /// current [SettingState] (e.g. an in-app font-size preference), applied
+  /// on top of [largeScreenTextScale] and the user's system text size.
+  /// Evaluated on every [SettingBloc] rebuild, so it stays in sync with a
+  /// live setting (such as a Settings-screen slider) without an app
+  /// restart. Applied to every route and dialog, same as
+  /// [largeScreenTextScale]. Returning 1.0 leaves text as-is.
+  final double Function(BuildContext context, SettingState state)?
+      textScaleBuilder;
 
   /// Optional: wraps the home screen in an update-checker.
   /// Receives the child widget to wrap.
@@ -103,10 +118,11 @@ class SkeletonApp {
     required this.title,
     required this.localizationsDelegates,
     required this.supportedLocales,
-    required this.themeBuilder,
+    this.themeBuilder,
     required this.menuNavBuilder,
     this.tourWrapperBuilder,
     this.largeScreenTextScale = 1.0,
+    this.textScaleBuilder,
     this.updateCheckerBuilder,
     this.appBlocProviders,
     this.onInit,
@@ -175,19 +191,25 @@ class _SkeletonAppWidget extends StatelessWidget {
               localizationsDelegates: config._allDelegates,
               locale: Locale(state.locale),
               supportedLocales: config.supportedLocales,
-              theme: config.themeBuilder(context, state),
+              theme: config.themeBuilder?.call(context, state) ?? ThemeData(),
               themeMode: state.themeMode,
               builder: (innerContext, child) {
                 Widget app = child!;
                 final mq = MediaQuery.of(innerContext);
+                var scale = 1.0;
                 if (config.largeScreenTextScale != 1.0 &&
                     mq.size.shortestSide >= 600) {
+                  scale *= config.largeScreenTextScale;
+                }
+                if (config.textScaleBuilder != null) {
+                  scale *= config.textScaleBuilder!(innerContext, state);
+                }
+                if (scale != 1.0) {
                   // Keep the user's system text size and scale on top of it.
                   app = MediaQuery(
                     data: mq.copyWith(
-                      textScaler: TextScaler.linear(mq.textScaler.scale(14) /
-                          14 *
-                          config.largeScreenTextScale),
+                      textScaler: TextScaler.linear(
+                          mq.textScaler.scale(14) / 14 * scale),
                     ),
                     child: app,
                   );

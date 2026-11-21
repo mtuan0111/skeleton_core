@@ -200,7 +200,15 @@ class SeasonalTheme {
   /// Returns an app-registered override (via [registerOverrides]) if one
   /// exists for the [current] theme, otherwise falls back to the built-in
   /// default from [_themes].
-  static ThemeConfig get config => _configOverrides[current] ?? _themes[current]!;
+  static ThemeConfig get config =>
+      _configOverrides[current] ?? _themes[current]!;
+
+  /// Looks up the [ThemeConfig] for an arbitrary [type], preferring any
+  /// registered override. Unlike [config], this doesn't depend on the
+  /// currently active theme — use it for previews/pickers that need to show
+  /// a theme's colors without actually switching to it.
+  static ThemeConfig of(ThemeType type) =>
+      _configOverrides[type] ?? _themes[type]!;
 
   /// Available theme configurations
   static final Map<ThemeType, ThemeConfig> _themes = {
@@ -211,7 +219,8 @@ class SeasonalTheme {
       // desaturated toward a calmer, foliage-inspired green so UI chrome
       // recedes and gameplay reads as the focal point.
       primaryColor: const Color(0xFF2E9E67), // Muted natural green
-      secondaryColor: const Color(0xFF265A73), // Soft deep teal (was harsh navy)
+      secondaryColor:
+          const Color(0xFF265A73), // Soft deep teal (was harsh navy)
       tertiaryColor: const Color(0xFF7DB685), // Sage green accent
       fireworkColors: [
         const Color(0xFFFF6B6B), // Warm red
@@ -533,6 +542,46 @@ class SeasonalTheme {
         const Color(0xFFE0F7FF), // Very light blue
       ],
     ),
+    ThemeType.nextChristmas: ThemeConfig(
+      name: 'Next Christmas',
+      // A deliberately non-traditional take: a wood cabin in a snowy forest
+      // at night, rather than red/green/gold. Cool night-blues and frost for
+      // the backdrop, a single warm lantern-amber accent for cards/glow, and
+      // a muted pine (not the usual bright "Christmas green") for depth.
+      primaryColor: const Color(0xFF16263A), // Deep midnight-blue night sky
+      secondaryColor:
+          const Color(0xFF3A5A66), // Frosted spruce-teal (frozen dusk)
+      tertiaryColor:
+          const Color(0xFFE3A85B), // Warm lantern amber (candle glow)
+      cardColor: const Color(0xFF2F5C46), // Muted deep pine, not candy green
+      fireworkColors: [
+        const Color(0xFFFFC56B), // Warm candle gold
+        const Color(0xFFFFE29A), // Pale gold shimmer
+        const Color(0xFF9FD8FF), // Icy sky blue
+        const Color(0xFFE8F6FF), // Frost white-blue
+        const Color(0xFF5FA8D3), // Deep ice blue
+        const Color(0xFF6FA085), // Muted pine green
+        const Color(0xFFBFE3D0), // Pale frost-mint
+        Colors.white, // Starlight / snow sparkle
+      ],
+      enableSnow: true,
+      enableFog: true,
+      // Drifting glowing bulbs (string/fairy lights) instead of the generic
+      // snowflake used by [ThemeType.christmas] — the "string-light motif".
+      particleShape: ParticleShape.fairyLight,
+      snowColors: [
+        const Color(0xFFFFC56B), // Warm amber bulb
+        const Color(0xFFFFE29A), // Pale gold bulb
+        const Color(0xFFBEE7FF), // Icy blue bulb
+        Colors.white, // White-hot filament highlight
+      ],
+      fogColors: [
+        const Color(0xFF16263A).withValues(alpha: 0.05), // Night-blue mist
+        const Color(0xFFE3A85B)
+            .withValues(alpha: 0.03), // Faint amber glow bleeding into mist
+        const Color(0xFF16263A).withValues(alpha: 0.05), // Night-blue mist
+      ],
+    ),
     ThemeType.kwanzaa: ThemeConfig(
       name: 'Kwanzaa',
       primaryColor: const Color(0xFF616161), // Medium gray (adjusted)
@@ -575,6 +624,14 @@ enum ThemeType {
   diwali,
   hanukkah,
   christmas,
+
+  /// An alternate, non-traditional Christmas look: a snowy-forest wood cabin
+  /// at night — icy blue-white palette + warm lantern/string-light amber,
+  /// deep pine accents — instead of the classic red/green/gold set used by
+  /// [christmas]. Not wired into date-based auto-switching; select it
+  /// explicitly (manual override or a host-app override) alongside the
+  /// existing [christmas] theme.
+  nextChristmas,
   kwanzaa,
 }
 
