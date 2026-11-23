@@ -111,9 +111,16 @@ class _MenuScreenState extends State<MenuScreen> with AppVersionStateMixin {
               surfaceTintColor: Colors.transparent,
               pinned: true,
               flexibleSpace: widget.headerIcon == null
-                  ? const Center(child: MainLogo())
-                  : Center(
-                      child: widget.headerIcon!,
+                  // adding padding top
+                  ? Padding(
+                      padding: const EdgeInsets.only(top: 20),
+                      child: const Center(child: MainLogo()),
+                    )
+                  : Padding(
+                      padding: const EdgeInsets.only(top: 20),
+                      child: Center(
+                        child: widget.headerIcon!,
+                      ),
                     ),
               expandedHeight: widget.headerIcon == null ? 240 : 220,
               toolbarHeight: widget.headerIcon == null ? 80 : 80,

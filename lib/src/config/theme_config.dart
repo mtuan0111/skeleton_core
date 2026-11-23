@@ -69,6 +69,15 @@ class SeasonalTheme {
     return _getThemeByDate();
   }
 
+  /// Gregorian date of Lunar New Year's Day (1st day of the 1st lunar month)
+  /// for the given lunar calendar [year]. Exposed so host apps can build
+  /// their own activation windows around the real, moving Lunar New Year
+  /// date without taking a direct dependency on the `lunar` package.
+  static DateTime lunarNewYearDate(int year) {
+    final solar = Lunar.fromYmd(year, 1, 1).getSolar();
+    return DateTime(solar.getYear(), solar.getMonth(), solar.getDay());
+  }
+
   /// Check if current date is within Lunar New Year period
   /// Lunar New Year (Spring Festival) is on the 1st day of 1st lunar month
   /// Theme activates 1 day before and ends 7 days after
@@ -79,22 +88,10 @@ class SeasonalTheme {
       solar.getLunar(); // Validate lunar date can be calculated
 
       // Get Lunar New Year date for current year (1st day of 1st month)
-      final lunarNewYear = Lunar.fromYmd(date.year, 1, 1);
-      final lunarNewYearSolar = lunarNewYear.getSolar();
-      final lunarNewYearDate = DateTime(
-        lunarNewYearSolar.getYear(),
-        lunarNewYearSolar.getMonth(),
-        lunarNewYearSolar.getDay(),
-      );
+      final lunarNewYearDate = SeasonalTheme.lunarNewYearDate(date.year);
 
       // Check previous year's Lunar New Year (in case we're in early January)
-      final prevYearLunarNewYear = Lunar.fromYmd(date.year - 1, 1, 1);
-      final prevYearSolar = prevYearLunarNewYear.getSolar();
-      final prevYearDate = DateTime(
-        prevYearSolar.getYear(),
-        prevYearSolar.getMonth(),
-        prevYearSolar.getDay(),
-      );
+      final prevYearDate = SeasonalTheme.lunarNewYearDate(date.year - 1);
 
       // Activate 1 day before and end 7 days after
       final currentYearStart =

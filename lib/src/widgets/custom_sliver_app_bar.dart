@@ -155,7 +155,6 @@ class CustomSliverAppBar extends StatelessWidget {
                     child: CustomElevatedButton(
                       onPressed: onBackPressed,
                       iconData: FontAwesomeIcons.chevronLeft,
-                      color: Colors.white,
                       buttonSize: ButtonSize.small,
                     ),
                   ),

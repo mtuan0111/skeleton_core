@@ -1,0 +1,55 @@
+Running `(cd /Users/mac/.pub-cache/hosted/pub.dev/objective_c-9.4.1/; TMPDIR=/var/folders/jl/v3lvb18n3cj90q881br1qr_40000gn/T/ PATH=/Users/mac/.antigravity-ide/antigravity-ide/bin:/Users/mac/.antigravity-ide/antigravity-ide/bin:/Users/mac/.local/bin:/Users/mac/.local/bin:/Users/mac/.local/bin:/Applications/Android Studio.app/Contents/jbr/Contents/Home/bin:/Users/mac/.antigravity-ide/antigravity-ide/bin:/Users/mac/.antigravity/antigravity/bin:/Users/mac/.antigravity/antigravity/bin:/Users/mac/.antigravity/antigravity/bin:/Users/mac/.antigravity/antigravity/bin:/Users/mac/.antigravity/antigravity/bin:/Users/mac/.antigravity/antigravity/bin:/Users/mac/.antigravity/antigravity/bin:/Users/mac/.antigravity/antigravity/bin:/Users/mac/.antigravity/antigravity/bin:/Users/mac/.antigravity/antigravity/bin:/Users/mac/.antigravity/antigravity/bin:/Users/mac/.antigravity/antigravity/bin:/Users/mac/.antigravity/antigravity/bin:/Users/mac/.antigravity/antigravity/bin:/Users/mac/.antigravity/antigravity/bin:/Users/mac/.antigravity/antigravity/bin:/Users/mac/.antigravity/antigravity/bin:/Users/mac/.antigravity/antigravity/bin:/Users/mac/.antigravity/antigravity/bin:/Users/mac/.antigravity/antigravity/bin:/Users/mac/.antigravity/antigravity/bin:/Users/mac/.antigravity/antigravity/bin:/Users/mac/.antigravity/antigravity/bin:/Users/mac/.antigravity/antigravity/bin:/Users/mac/.rbenv/shims:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Volumes/DATA/flutter_development/flutter/bin/:/Users/mac/.antigravity-ide/antigravity-ide/bin:/Users/mac/.local/bin:/Applications/Android Studio.app/Contents/jbr/Contents/Home/bin:/Users/mac/.antigravity/antigravity/bin:/Users/mac/.rbenv/shims:/opt/homebrew/sbin:/Volumes/DATA/flutter_development/flutter/bin:/Users/mac/.rvm/bin:/Users/mac/.antigravity-ide/extensions/vscjava.vscode-java-debug-0.60.0-universal/bundled/scripts/noConfigScripts:/Users/mac/.antigravity-ide/extensions/ms-python.debugpy-2026.6.0-darwin-arm64/bundled/scripts/noConfigScripts:/Volumes/DATA/flutter_development/flutter/bin:/Users/mac/.rvm/bin:/Users/mac/.claude/plugins/cache/claude-plugins-official/swift-lsp/1.0.0/bin:/Users/mac/.claude/plugins/cache/claude-plugins-official/frontend-design/1.1.1/bin:/Users/mac/.claude/plugins/cache/claude-plugins-official/ruby-lsp/1.0.0/bin HOME=/Users/mac /Volumes/DATA/flutter_development/flutter/bin/cache/dart-sdk/bin/dart --packages=/Volumes/DATA/BOM_DATA/flutter_projects/skeleton_core/.dart_tool/package_config.json /Volumes/DATA/BOM_DATA/flutter_projects/skeleton_core/.dart_tool/hooks_runner/objective_c/9fb02c5622/hook.dill --config=/Volumes/DATA/BOM_DATA/flutter_projects/skeleton_core/.dart_tool/hooks_runner/objective_c/9fb02c5622/input.json )`.
+INFO: 2026-11-23 20:53:45.518296: No compiler set in BuildInput.cCompiler.cc. Falling back to assuming clang is in the PATH.
+
+INFO: 2026-11-23 20:53:45.523105: Running: clang -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -target arm64-apple-darwin -mmacos-version-min=12 -c /Users/mac/.pub-cache/hosted/pub.dev/objective_c-9.4.1/src/include/dart_api_dl.c -fpic -gline-tables-only -I src -o /Volumes/DATA/BOM_DATA/flutter_projects/skeleton_core/.dart_tool/hooks_runner/shared/objective_c/build/9fb02c5622/obj/src/include/dart_api_dl.c.o
+
+INFO: 2026-11-23 20:53:45.524219: Running: clang -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -target arm64-apple-darwin -mmacos-version-min=12 -c /Users/mac/.pub-cache/hosted/pub.dev/objective_c-9.4.1/src/objective_c.c -fpic -gline-tables-only -I src -o /Volumes/DATA/BOM_DATA/flutter_projects/skeleton_core/.dart_tool/hooks_runner/shared/objective_c/build/9fb02c5622/obj/src/objective_c.c.o
+
+INFO: 2026-11-23 20:53:45.524368: Running: clang -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -target arm64-apple-darwin -mmacos-version-min=12 -x objective-c -fobjc-arc -c /Users/mac/.pub-cache/hosted/pub.dev/objective_c-9.4.1/src/input_stream_adapter.m -fpic -gline-tables-only -I src -o /Volumes/DATA/BOM_DATA/flutter_projects/skeleton_core/.dart_tool/hooks_runner/shared/objective_c/build/9fb02c5622/obj/src/input_stream_adapter.m.o
+
+INFO: 2026-11-23 20:53:45.524477: Running: clang -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -target arm64-apple-darwin -mmacos-version-min=12 -x objective-c -fobjc-arc -c /Users/mac/.pub-cache/hosted/pub.dev/objective_c-9.4.1/src/objective_c.m -fpic -gline-tables-only -I src -o /Volumes/DATA/BOM_DATA/flutter_projects/skeleton_core/.dart_tool/hooks_runner/shared/objective_c/build/9fb02c5622/obj/src/objective_c.m.o
+
+INFO: 2026-11-23 20:53:45.524579: Running: clang -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -target arm64-apple-darwin -mmacos-version-min=12 -x objective-c -fobjc-arc -c /Users/mac/.pub-cache/hosted/pub.dev/objective_c-9.4.1/src/observer.m -fpic -gline-tables-only -I src -o /Volumes/DATA/BOM_DATA/flutter_projects/skeleton_core/.dart_tool/hooks_runner/shared/objective_c/build/9fb02c5622/obj/src/observer.m.o
+
+INFO: 2026-11-23 20:53:45.524674: Running: clang -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -target arm64-apple-darwin -mmacos-version-min=12 -x objective-c -fobjc-arc -c /Users/mac/.pub-cache/hosted/pub.dev/objective_c-9.4.1/src/ns_number.m -fpic -gline-tables-only -I src -o /Volumes/DATA/BOM_DATA/flutter_projects/skeleton_core/.dart_tool/hooks_runner/shared/objective_c/build/9fb02c5622/obj/src/ns_number.m.o
+
+INFO: 2026-11-23 20:53:45.524768: Running: clang -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -target arm64-apple-darwin -mmacos-version-min=12 -x objective-c -fobjc-arc -c /Users/mac/.pub-cache/hosted/pub.dev/objective_c-9.4.1/src/protocol.m -fpic -gline-tables-only -I src -o /Volumes/DATA/BOM_DATA/flutter_projects/skeleton_core/.dart_tool/hooks_runner/shared/objective_c/build/9fb02c5622/obj/src/protocol.m.o
+
+INFO: 2026-11-23 20:53:45.524873: Running: clang -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -target arm64-apple-darwin -mmacos-version-min=12 -x objective-c -fobjc-arc -c /Users/mac/.pub-cache/hosted/pub.dev/objective_c-9.4.1/src/objective_c_bindings_generated.m -fpic -gline-tables-only -I src -o /Volumes/DATA/BOM_DATA/flutter_projects/skeleton_core/.dart_tool/hooks_runner/shared/objective_c/build/9fb02c5622/obj/src/objective_c_bindings_generated.m.o
+
+INFO: 2026-11-23 20:53:45.841004: 
+INFO: 2026-11-23 20:53:45.841098: 
+INFO: 2026-11-23 20:53:45.841126: Generated /Volumes/DATA/BOM_DATA/flutter_projects/skeleton_core/.dart_tool/hooks_runner/shared/objective_c/build/9fb02c5622/obj/src/objective_c.c.o
+
+INFO: 2026-11-23 20:53:45.841498: 
+INFO: 2026-11-23 20:53:45.841523: 
+INFO: 2026-11-23 20:53:45.841534: Generated /Volumes/DATA/BOM_DATA/flutter_projects/skeleton_core/.dart_tool/hooks_runner/shared/objective_c/build/9fb02c5622/obj/src/include/dart_api_dl.c.o
+
+INFO: 2026-11-23 20:53:45.842488: 
+INFO: 2026-11-23 20:53:45.842597: 
+INFO: 2026-11-23 20:53:45.842643: Generated /Volumes/DATA/BOM_DATA/flutter_projects/skeleton_core/.dart_tool/hooks_runner/shared/objective_c/build/9fb02c5622/obj/src/observer.m.o
+
+INFO: 2026-11-23 20:53:45.843236: Generated /Volumes/DATA/BOM_DATA/flutter_projects/skeleton_core/.dart_tool/hooks_runner/shared/objective_c/build/9fb02c5622/obj/src/protocol.m.o
+
+INFO: 2026-11-23 20:53:46.246502: 
+INFO: 2026-11-23 20:53:46.246631: 
+INFO: 2026-11-23 20:53:46.246688: Generated /Volumes/DATA/BOM_DATA/flutter_projects/skeleton_core/.dart_tool/hooks_runner/shared/objective_c/build/9fb02c5622/obj/src/ns_number.m.o
+
+INFO: 2026-11-23 20:53:46.262692: 
+INFO: 2026-11-23 20:53:46.262733: 
+INFO: 2026-11-23 20:53:46.262747: Generated /Volumes/DATA/BOM_DATA/flutter_projects/skeleton_core/.dart_tool/hooks_runner/shared/objective_c/build/9fb02c5622/obj/src/objective_c.m.o
+
+INFO: 2026-11-23 20:53:46.262934: 
+INFO: 2026-11-23 20:53:46.262968: 
+INFO: 2026-11-23 20:53:46.262979: Generated /Volumes/DATA/BOM_DATA/flutter_projects/skeleton_core/.dart_tool/hooks_runner/shared/objective_c/build/9fb02c5622/obj/src/input_stream_adapter.m.o
+
+INFO: 2026-11-23 20:53:46.280655: 
+INFO: 2026-11-23 20:53:46.280701: 
+INFO: 2026-11-23 20:53:46.280712: Generated /Volumes/DATA/BOM_DATA/flutter_projects/skeleton_core/.dart_tool/hooks_runner/shared/objective_c/build/9fb02c5622/obj/src/objective_c_bindings_generated.m.o
+
+INFO: 2026-11-23 20:53:46.281165: Running: clang -shared -Wl,-encryptable -undefined dynamic_lookup -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -target arm64-apple-darwin -mmacos-version-min=12 /Volumes/DATA/BOM_DATA/flutter_projects/skeleton_core/.dart_tool/hooks_runner/shared/objective_c/build/9fb02c5622/obj/src/include/dart_api_dl.c.o /Volumes/DATA/BOM_DATA/flutter_projects/skeleton_core/.dart_tool/hooks_runner/shared/objective_c/build/9fb02c5622/obj/src/objective_c.c.o /Volumes/DATA/BOM_DATA/flutter_projects/skeleton_core/.dart_tool/hooks_runner/shared/objective_c/build/9fb02c5622/obj/src/input_stream_adapter.m.o /Volumes/DATA/BOM_DATA/flutter_projects/skeleton_core/.dart_tool/hooks_runner/shared/objective_c/build/9fb02c5622/obj/src/objective_c.m.o /Volumes/DATA/BOM_DATA/flutter_projects/skeleton_core/.dart_tool/hooks_runner/shared/objective_c/build/9fb02c5622/obj/src/observer.m.o /Volumes/DATA/BOM_DATA/flutter_projects/skeleton_core/.dart_tool/hooks_runner/shared/objective_c/build/9fb02c5622/obj/src/ns_number.m.o /Volumes/DATA/BOM_DATA/flutter_projects/skeleton_core/.dart_tool/hooks_runner/shared/objective_c/build/9fb02c5622/obj/src/protocol.m.o /Volumes/DATA/BOM_DATA/flutter_projects/skeleton_core/.dart_tool/hooks_runner/shared/objective_c/build/9fb02c5622/obj/src/objective_c_bindings_generated.m.o -o /Volumes/DATA/BOM_DATA/flutter_projects/skeleton_core/.dart_tool/hooks_runner/shared/objective_c/build/9fb02c5622/objective_c.dylib
+
+INFO: 2026-11-23 20:53:46.457850: 
+INFO: 2026-11-23 20:53:46.457922: 
+INFO: 2026-11-23 20:53:46.457936: Generated /Volumes/DATA/BOM_DATA/flutter_projects/skeleton_core/.dart_tool/hooks_runner/shared/objective_c/build/9fb02c5622/objective_c.dylib
+
