@@ -21,6 +21,10 @@ class AudioBloc extends Bloc<AudioEvent, AudioState> {
     on<SetAudioVolume>(_onSetVolume);
     on<StopAllAudio>(_onStopAll);
     on<PlayCustomAudio>(_onPlayCustom);
+    on<PlayMusic>(_onPlayMusic);
+    on<PauseMusic>(_onPauseMusic);
+    on<ResumeMusic>(_onResumeMusic);
+    on<StopMusic>(_onStopMusic);
   }
 
   Future<void> _onPlayIntro(
@@ -126,5 +130,33 @@ class AudioBloc extends Bloc<AudioEvent, AudioState> {
     emitter(state.copyWith(isPlaying: true, lastPlayedSound: event.asset));
     await _audioServices.playCustomAudio(event.asset, package: event.package);
     emitter(state.copyWith(isPlaying: false));
+  }
+
+  Future<void> _onPlayMusic(
+    PlayMusic event,
+    Emitter<AudioState> emitter,
+  ) async {
+    await _audioServices.playMusic(event.asset, package: event.package);
+  }
+
+  Future<void> _onPauseMusic(
+    PauseMusic event,
+    Emitter<AudioState> emitter,
+  ) async {
+    await _audioServices.pauseMusic();
+  }
+
+  Future<void> _onResumeMusic(
+    ResumeMusic event,
+    Emitter<AudioState> emitter,
+  ) async {
+    await _audioServices.resumeMusic();
+  }
+
+  Future<void> _onStopMusic(
+    StopMusic event,
+    Emitter<AudioState> emitter,
+  ) async {
+    await _audioServices.stopMusic();
   }
 }

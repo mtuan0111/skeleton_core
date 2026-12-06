@@ -33,3 +33,19 @@ class PlayCustomAudio extends AudioEvent {
 
   PlayCustomAudio({required this.asset, this.package});
 }
+
+/// Starts (or, if already the current track, no-ops) a looping background
+/// music track. Runs on its own player, independent of one-shot SFX.
+class PlayMusic extends AudioEvent {
+  final String asset;
+  final String? package;
+
+  PlayMusic({required this.asset, this.package});
+}
+
+class PauseMusic extends AudioEvent {}
+
+class ResumeMusic extends AudioEvent {}
+
+/// Stops and disposes the background-music player.
+class StopMusic extends AudioEvent {}
